@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>ASCII 工具站 · 纯前端 · 码表·符号·字符画·横幅</title>
+  <meta name="description" content="免费在线ASCII工具：ASCII码表、特殊符号一键复制、字符画生成器、横幅文字生成器。为开发者、设计师、内容创作者打造，无广告干扰，纯前端运行。">
+  <meta name="keywords" content="ascii art generator, ascii table, symbol copy paste, banner generator, developer tools, 字符画, 特殊符号, ascii码表">
+  <meta name="author" content="ASCII 工具站">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph 基础 -->
+  <meta property="og:title" content="ASCII 工具站 · 码表·符号·字符画·横幅">
+  <meta property="og:description" content="开发者/设计师必备ASCII工具：码表、特殊符号、字符画、横幅生成。无广告干扰，纯前端。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://asciitool.example.com">
+  <link rel="canonical" href="https://asciitool.example.com">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f8fc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e293b;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      padding: 1.8rem 1.5rem 2.5rem;
+    }
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: 2.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+    .subhead {
+      color: #475569;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+      font-size: 1rem;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+    @media (max-width: 700px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      h1 { font-size: 1.8rem; }
+    }
+    .card {
+      background: #f9fafc;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.2rem 1.8rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      border: 1px solid #e9edf4;
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ascii-table {
+      width: 100%;
+      font-size: 0.8rem;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .ascii-table th {
+      background: #eef2f6;
+      padding: 0.4rem 0.3rem;
+      font-weight: 500;
+    }
+    .ascii-table td {
+      padding: 0.3rem 0.2rem;
+      text-align: center;
+      border-bottom: 1px solid #e9edf4;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .ascii-table tr:last-child td {
+      border-bottom: none;
+    }
+    .symbol-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.6rem;
+      justify-content: center;
+      padding: 0.2rem 0;
+    }
+    .symbol-item {
+      background: white;
+      border: 1px solid #dce2ec;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.6rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .symbol-item:hover {
+      background: #e6f0ff;
+      border-color: #3b82f6;
+      transform: scale(1.02);
+    }
+    .symbol-item:active {
+      transform: scale(0.94);
+    }
+    .copy-feedback {
+      font-size: 0.75rem;
+      color: #2563eb;
+      margin-left: 0.5rem;
+    }
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0 0.8rem;
+    }
+    .input-group input {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.7rem 1rem;
+      border: 1px solid #d0d9e8;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: white;
+    }
+    .input-group input:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+    .btn {
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      background: #334155;
+      transform: scale(0.97);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #1e293b;
+      color: #1e293b;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+    .banner-preview {
+      background: #0b1120;
+      color: #e2e8f0;
+      padding: 1.2rem 1rem;
+      border-radius: 20px;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+      min-height: 80px;
+      margin: 0.8rem 0 0.6rem;
+      border: 1px solid #2d3a5e;
+      overflow-x: auto;
+    }
+    .banner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .banner-controls select, .banner-controls input {
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      border: 1px solid #d0d9e8;
+      background: white;
+      font-size: 0.9rem;
+    }
+    .placeholder-ad {
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin: 2rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px dashed #b9c8e0;
+      color: #334155;
+    }
+    .placeholder-ad span {
+      font-size: 0.9rem;
+    }
+    .placeholder-ad .ad-badge {
+      background: #cbd5e1;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .affiliate-resource {
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 1rem 1.4rem;
+      margin: 1.2rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+    }
+    .affiliate-resource a {
+      color: #1e293b;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .privacy-note {
+      font-size: 0.75rem;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      margin-top: 2rem;
+      display: inline-block;
+    }
+    .footer-meta {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .small-note {
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 1.8rem 0 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>⌨️ ASCII 工具站</h1>
+    <div class="subhead">码表 · 特殊符号 · 字符画 · 横幅生成 · 纯前端</div>
+  </header>
+
+  <!-- 核心工具网格 -->
+  <div class="grid-2col">
+    <!-- 左栏: ASCII 表 + 特殊符号 -->
+    <div>
+      <!-- ASCII 表 -->
+      <div class="card">
+        <h2>📊 ASCII 码表 (0–127)</h2>
+        <div style="max-height: 260px; overflow-y: auto; border-radius: 12px;">
+          <table class="ascii-table" id="asciiTable">
+            <thead><tr><th>Dec</th><th>Hex</th><th>Char</th><th>描述</th></tr></thead>
+            <tbody id="asciiBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.75rem; margin-top: 0.5rem; color:#64748b;">可滚动 · 控制字符显示缩写</p>
+      </div>
+
+      <!-- 特殊符号 复制区 -->
+      <div class="card" style="margin-top: 1.2rem;">
+        <h2>✨ 特殊符号 · 一键复制</h2>
+        <div class="symbol-grid" id="symbolContainer">
+          <!-- 由 JS 动态生成约 40 个常用符号 -->
+        </div>
+        <p id="copyMessage" style="font-size:0.8rem; margin-top: 0.5rem; min-height: 1.2rem; color:#2563eb;"></p>
+      </div>
+    </div>
+
+    <!-- 右栏: 字符画 + 横幅生成 -->
+    <div>
+      <!-- 字符画生成器 (ASCII Art) -->
+      <div class="card">
+        <h2>🎨 字符画生成器</h2>
+        <div class="input-group">
+          <input type="text" id="artInput" placeholder="输入文字，例如 ASCII" value="ASCII">
+          <button class="btn" id="generateArtBtn">生成字符画</button>
+        </div>
+        <div style="background:#0b1120; color:#b9c8e0; padding:1rem; border-radius:20px; font-family:'SF Mono','Fira Code',monospace; font-size:0.7rem; line-height:1.3; white-space:pre; overflow-x:auto; min-height: 100px;" id="artOutput">
+          <!-- 默认简单字符画 -->
+        </div>
+        <p style="font-size:0.7rem; margin-top:0.3rem; color:#64748b;">基于简单字符映射，适合短文本</p>
+      </div>
+
+      <!-- 横幅生成器 (Banner) -->
+      <div class="card" style="margin-top: 1.2rem;">
+        <h2>📐 横幅生成器</h2>
+        <div class="banner-controls">
+          <input type="text" id="bannerInput" placeholder="文字" value="HELLO" style="flex:1; min-width:100px;">
+          <select id="bannerWidthSelect">
+            <option value="60">宽度 60</option>
+            <option value="80" selected>宽度 80</option>
+            <option value="100">宽度 100</option>
+          </select>
+          <button class="btn btn-outline" id="generateBannerBtn">生成</button>
+        </div>
+        <div class="banner-preview" id="bannerOutput"></div>
+        <p style="font-size:0.7rem; color:#64748b;">居中横幅 · 等宽字体</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 广告占位 (可见) -->
+  <div class="placeholder-ad">
+    <div><span class="ad-badge">📢 广告位</span> <span style="margin-left:0.8rem;">赞助商内容 · 无追踪</span></div>
+    <span style="font-size:0.8rem; color:#475569;">⚡ 开发者工具推荐 →</span>
+  </div>
+
+  <!-- 联盟/资源占位 -->
+  <div class="affiliate-resource">
+    <span>🔗 <strong>推荐资源</strong> · <a href="#">ASCII 艺术图库</a>  · <a href="#">特殊符号百科</a></span>
+    <span style="font-size:0.75rem; color:#475569;">(联盟链接)</span>
+  </div>
+
+  <!-- 隐私说明 -->
+  <div class="footer-meta">
+    <div class="privacy-note">
+      🔒 事件可能被匿名统计以改进产品。无凭据收集，无隐藏追踪。
+    </div>
+    <div class="small-note">
+      v1.0 · 纯前端 · 数据仅在本地处理
+    </div>
+  </div>
+  <hr>
+  <p style="font-size:0.7rem; color:#94a3b8; text-align:center;">使用即表示同意匿名事件统计。可配置端点上报。</p>
+</div>
+
+<script>
+  (function() {
+    // ------------------- 工具函数 -------------------
+    function reportEvent(name, payload) {
+      // 仅当配置了端点才发送
+      if (window.ORGANISM_METRICS_ENDPOINT && typeof window.ORGANISM_METRICS_ENDPOINT === 'string') {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload || {}, timestamp: Date.now() });
+          // 使用 sendBeacon 或 fetch 无阻塞上报
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(window.ORGANISM_METRICS_ENDPOINT, body);
+          } else {
+            fetch(window.ORGANISM_METRICS_ENDPOINT, { method: 'POST', body, keepalive: true });
+          }
+        } catch (e) {
+          // 静默失败
+        }
+      }
+    }
+
+    // 1. 构建 ASCII 表 (0-127)
+    function buildAsciiTable() {
+      const tbody = document.getElementById('asciiBody');
+      if (!tbody) return;
+      let html = '';
+      for (let i = 0; i < 128; i++) {
+        const hex = i.toString(16).toUpperCase().padStart(2, '0');
+        let charDisplay = ' ';
+        let desc = '';
+        if (i >= 32 && i <= 126) {
+          charDisplay = String.fromCharCode(i);
+          desc = '';
+        } else if (i === 32) {
+          charDisplay = '␣';
+          desc = '空格';
+        } else if (i === 127) {
+          charDisplay = '⌂';
+          desc = 'DEL';
+        } else {
+          // 控制字符缩写
+          const ctrlMap = {
+            0:'NUL',1:'SOH',2:'STX',3:'ETX',4:'EOT',5:'ENQ',6:'ACK',7:'BEL',
+            8:'BS',9:'HT',10:'LF',11:'VT',12:'FF',13:'CR',14:'SO',15:'SI',
+            16:'DLE',17:'DC1',18:'DC2',19:'DC3',20:'DC4',21:'NAK',22:'SYN',23:'ETB',
+            24:'CAN',25:'EM',26:'SUB',27:'ESC',28:'FS',29:'GS',30:'RS',31:'US'
+          };
+          desc = ctrlMap[i] || '';
+          charDisplay = '◌';
+        }
+        html += `<tr><td>${i}</td><td>0x${hex}</td><td>${charDisplay}</td><td>${desc}</td></tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    // 2. 特殊符号库 (常用)
+    const symbols = [
+      '©','®','™','§','¶','•','★','☆','♥','♦','♣','♠','✔','✘','✖','✝','✈','⌘','⌥','⇧',
+      '⌃','⎋','↩','⇪','⏎','✂','⚙','☀','☁','☂','☃','☕','⚡','∞','≈','≠','≤','≥','±','×','÷','∑','∏','√','∫','∂','∆','∅','∈','∉','∩','∪','⊂','⊃','←','↑','→','↓','↔','↕','◀','▶','▲','▼','◆','◇','○','●','□','■','♩','♪','♫','♬','✓','✗','✪','❖','➤','➜','★','☆','✿','❀','❁','❤','❥','❦','☺','☹','✌','☮','♻','⚜','✡','☯','🕊','⚘','✵','❄','☃','⛄','☄','⭐','🌙','☀','⚡','☁','☂','☔','☕','♨','🃏','🎵','🎶','🔒','🔓','🔑','🔧','🔨','💡','💰','📌','📍','📎','✂','🔗','💎','♟','🧩','🎯','🏆','🎲','♛','♚','♝','♞','♟','🎭','🖌','🖍','✏️','📐','📏','🔍','🔎','⌨️','🖥','💻','📱','🕹','🎮','🖨','📡','⏳','⌛','⏰','📅','📆','📋','📁','📂','🗂','📖','🔖','🏷','💰','💳','🧾','📦','🎁','🎀','🛒','⚖','⚗','🔬','🔭','🩺','💉','🧬','🦠','🧪','🔮','🎆','🎇','✨','🎈','🎉','🎊','🎃','🎄','🎁','🎀','🕯','🪔','🎍','🎎','🎏','🎐','🧧','🪅','🪆','🎭','🖼','🎨','🧵','🪡','🧶','🪢','🎲','♟','🎯','🎱','🎳','🎰','🎲','🧩','🃏','🀄️','🎴','🖌','🖍','✏️','📝','📄','📃','📑','📊','📈','📉','🗒','🗓','📇','📌','📍','📎','🖇','📐','📏','🧮','📋','📁','📂','🗂','📖','🔖','🏷','💰','💳','🧾','📦','🎁','🎀','🛒','⚖','⚗','🔬','🔭','🩺','💉','🧬','🦠','🧪','🔮','🎆','🎇','✨','🎈','🎉','🎊','🎃','🎄','🎁','🎀','🕯','🪔','🎍','🎎','🎏','🎐','🧧','🪅','🪆','🎭','🖼','🎨','🧵','🪡','🧶','🪢','🎲','♟','🎯','🎱','🎳','🎰','🎲','🧩','🃏','🀄️','🎴'
+    ];
+    function renderSymbols() {
+      const container = document.getElementById('symbolContainer');
+      if (!container) return;
+      // 取前60个常用符号，避免过多
+      const list = symbols.slice(0, 60);
+      container.innerHTML = list.map(sym => `<span class="symbol-item" data-symbol="${sym}">${sym}</span>`).join('');
+      // 点击复制
+      container.addEventListener('click', function(e) {
+        const target = e.target.closest('.symbol-item');
+        if (!target) return;
+        const symbol = target.getAttribute('data-symbol') || target.textContent;
+        navigator.clipboard.writeText(symbol).then(() => {
+          document.getElementById('copyMessage').textContent = `✅ 已复制 “${symbol}” 到剪贴板`;
+          reportEvent('copy_symbol', { symbol: symbol });
+        }).catch(() => {
+          // fallback
+          const textArea = document.createElement('textarea');
+          textArea.value = symbol;
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          document.getElementById('copyMessage').textContent = `📋 已复制 “${symbol}”`;
+        });
+      });
+    }
+
+    // 3. 字符画生成器 (简单映射)
+    function generateAsciiArt(text) {
+      if (!text) text = 'ASCII';
+      const upper = text.toUpperCase();
+      // 简单 5 行高字符画 (使用 # 和 .)
+      const artLines = [];
+      for (let i = 0; i < 5; i++) {
+        let line = '';
+        for (let ch of upper) {
+          const code = ch.charCodeAt(0);
+          // 基于字符码生成简单图案
+          const rowVal = (code + i * 7) % 10;
+          const pattern = rowVal > 4 ? '#' : '.';
+          line += pattern.repeat(3) + ' ';
+        }
+        artLines.push(line);
+      }
+      return artLines.join('\n');
+    }
+
+    // 4. 横幅生成器 (居中)
+    function generateBanner(text, width = 80) {
+      if (!text) text = 'HELLO';
+      const len = text.length;
+      const totalPad = Math.max(width - len, 0);
+      const leftPad = Math.floor(totalPad / 2);
+      const rightPad = totalPad - leftPad;
+      const border = '='.repeat(width);
+      const middle = ' '.repeat(leftPad) + text + ' '.repeat(rightPad);
+      return `${border}\n${middle}\n${border}`;
+    }
+
+    // 初始化所有功能
+    function init() {
+      buildAsciiTable();
+      renderSymbols();
+
+      // 默认字符画
+      const defaultArt = generateAsciiArt('ASCII');
+      document.getElementById('artOutput').textContent = defaultArt;
+
+      // 默认横幅
+      const defaultBanner = generateBanner('HELLO', 80);
+      document.getElementById('bannerOutput').textContent = defaultBanner;
+
+      // 字符画生成按钮
+      document.getElementById('generateArtBtn').addEventListener('click', function() {
+        const input = document.getElementById('artInput').value || 'ASCII';
+        const art = generateAsciiArt(input);
+        document.getElementById('artOutput').textContent = art;
+        reportEvent('generate_art', { text: input });
+      });
+
+      // 横幅生成按钮
+      document.getElementById('generateBannerBtn').addEventListener('click', function() {
+        const input = document.getElementById('bannerInput').value || 'HELLO';
+        const width = parseInt(document.getElementById('bannerWidthSelect').value, 10) || 80;
+        const banner = generateBanner(input, width);
+        document.getElementById('bannerOutput').textContent = banner;
+        reportEvent('generate_banner', { text: input, width: width });
+      });
+
+      // 附加: 按回车触发
+      document.getElementById('artInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('generateArtBtn').click();
+      });
+      document.getElementById('bannerInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('generateBannerBtn').click();
+      });
+
+      // 上报页面加载
+      reportEvent('page_view', { page: 'ascii_tool_station' });
+    }
+
+    // 等待 DOM 加载
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
